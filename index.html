@@ -1,0 +1,1037 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>病院受付 対話教材（多言語・手動ナビ版）</title>
+<style>
+body{
+  font-family:"Segoe UI",sans-serif;
+  background:#c5e1a5;
+  max-width:680px;
+  margin:auto;
+  padding:14px;
+  line-height:1.6;
+}
+.set{
+  display:none;
+  background:rgba(255,255,255,0.95);
+  padding:16px;
+  border-radius:12px;
+  box-shadow:0 2px 6px rgba(0,0,0,0.25);
+  margin-bottom:28px;
+  opacity:0;
+  transform:translateY(20px);
+  transition:opacity 0.8s ease, transform 0.8s ease;
+}
+.set.visible{
+  display:block;
+  opacity:1;
+  transform:translateY(0);
+}
+.dialogue{
+  display:flex;
+  align-items:flex-start;
+  margin-top:10px;
+  gap:10px;
+  word-break:break-word;
+}
+.left{justify-content:flex-start;}
+.right{justify-content:flex-end;text-align:right;flex-direction:row-reverse;}
+.bubble{
+  max-width:70%;
+  padding:10px 14px;
+  border-radius:14px;
+  line-height:1.6;
+  box-shadow:inset 0 0 4px rgba(0,0,0,0.1);
+}
+.left .bubble{background:#dcedc8;border-top-left-radius:0;}
+.right .bubble{background:#bbdefb;border-top-right-radius:0;}
+.jp{font-weight:bold;font-size:1.1em;}
+.roma{font-weight:bold;font-size:1.2em;margin-top:4px;}
+.sub{font-size:0.9em;color:#333;margin-top:2px;}
+audio{width:100%;margin-top:6px;}
+.speed-control{margin-top:4px;font-size:0.85em;}
+img.avatar{
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  object-fit:cover;
+  background:#fff;
+  box-shadow:0 1px 3px rgba(0,0,0,0.2);
+}
+nav{
+  position:fixed;
+  bottom:8px;
+  left:0;
+  width:100%;
+  background:#8bc34a;
+  padding:10px;
+  text-align:center;
+  border-radius:10px 10px 0 0;
+}
+button.nav-btn{
+  background:#ffffff;
+  color:#2e7d32;
+  border:none;
+  border-radius:8px;
+  margin:0 10px;
+  padding:10px 20px;
+  font-size:1em;
+  cursor:pointer;
+  box-shadow:0 2px 4px rgba(0,0,0,0.2);
+}
+button.nav-btn:hover{background:#dcedc8;}
+</style>
+</head>
+<body>
+<h2 style="text-align:center;background:#8bc34a;color:white;padding:10px;border-radius:8px;">
+🏥 病院受付 対話教材（多言語・手動ナビ版）
+</h2>
+<div id="conversation">
+
+<div class="set">
+<h3>セット1</h3>
+
+<div class="dialogue left">
+<img src="images/staff.png" alt="受付スタッフ" class="avatar">
+<div class="bubble">
+<p class="jp">【病院受付での患者とスタッフの会話 30セット】</p>
+<p class="roma">Byōin uketsuke de no kanja to sutaffu no kaiwa 30 setto</p>
+<p class="sub">30 sets of conversations between patients and staff at hospital reception<br>医院接待处患者与工作人员的30组对话<br>30 conjuntos de conversas entre pacientes e funcionários na recepção do hospital</p>
+<audio id="staff01" controls src="audio/staff01.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="staff01_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('staff01')"></div>
+</div>
+</div>
+
+<div class="dialogue right">
+<img src="images/patient.png" alt="患者" class="avatar">
+<div class="bubble">
+<p class="jp">こんにちは、初めてなんですが。</p>
+<p class="roma">Konnichiwa, hajimete nan desu ga.</p>
+<p class="sub">Hello, this is my first time.<br>你好，这是我第一次。<br>Olá, é a minha primeira vez.</p>
+<audio id="patient01" controls src="audio/patient01.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="patient01_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('patient01')"></div>
+</div>
+</div>
+
+</div>
+
+<div class="set">
+<h3>セット2</h3>
+
+<div class="dialogue left">
+<img src="images/staff.png" alt="受付スタッフ" class="avatar">
+<div class="bubble">
+<p class="jp">こんにちは。保険証或いはマイナンバーカードをお持ちですか？</p>
+<p class="roma">Konnichiwa. Hokenshō aruiwa mainanbā kādo o omochi desu ka?</p>
+<p class="sub">Hello. Do you have a health insurance card or a My Number card?<br>你好。您有健康保险卡或个人编号卡吗？<br>Olá. Você tem um cartão de seguro de saúde ou um cartão My Number?</p>
+<audio id="staff02" controls src="audio/staff02.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="staff02_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('staff02')"></div>
+</div>
+</div>
+
+<div class="dialogue right">
+<img src="images/patient.png" alt="患者" class="avatar">
+<div class="bubble">
+<p class="jp">はい、こちらです。</p>
+<p class="roma">Hai, kochira desu.</p>
+<p class="sub">Yes, here it is.<br>是的，在这里。<br>Sim, aqui está.</p>
+<audio id="patient02" controls src="audio/patient02.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="patient02_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('patient02')"></div>
+</div>
+</div>
+
+</div>
+
+<div class="set">
+<h3>セット3</h3>
+
+<div class="dialogue left">
+<img src="images/staff.png" alt="受付スタッフ" class="avatar">
+<div class="bubble">
+<p class="jp">ありがとうございます。こちらの用紙にご記入ください。</p>
+<p class="roma">Arigatou gozaimasu. Kochira no youshi ni go kinyuu kudasai.</p>
+<p class="sub">Thank you very much. Please fill out this form.<br>非常感谢。请填写这张表格。<br>Muito obrigado. Por favor, preencha este formulário.</p>
+<audio id="staff03" controls src="audio/staff03.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="staff03_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('staff03')"></div>
+</div>
+</div>
+
+<div class="dialogue right">
+<img src="images/patient.png" alt="患者" class="avatar">
+<div class="bubble">
+<p class="jp">こんにちは、前回と同じ医師にお願いしたいんですが。</p>
+<p class="roma">Konnichiwa, zenkai to onaji ishi ni onegai shitain desu ga.</p>
+<p class="sub">Hello, I would like to request the same doctor as last time.<br>你好，我想要请上次的同一位医生。<br>Olá, gostaria de solicitar o mesmo médico da última vez.</p>
+<audio id="patient03" controls src="audio/patient03.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="patient03_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('patient03')"></div>
+</div>
+</div>
+
+</div>
+
+<div class="set">
+<h3>セット4</h3>
+
+<div class="dialogue left">
+<img src="images/staff.png" alt="受付スタッフ" class="avatar">
+<div class="bubble">
+<p class="jp">かしこまりました。診察券をお預かりします。</p>
+<p class="roma">Kashikomarimashita. Shinsatsuken o oazukari shimasu.</p>
+<p class="sub">Understood. I will take your medical card.<br>明白了。我会保管您的诊疗卡。<br>Entendido. Vou guardar o seu cartão de consulta.</p>
+<audio id="staff04" controls src="audio/staff04.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="staff04_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('staff04')"></div>
+</div>
+</div>
+
+<div class="dialogue right">
+<img src="images/patient.png" alt="患者" class="avatar">
+<div class="bubble">
+<p class="jp">今日の予約は何時でしたか？</p>
+<p class="roma">Kyō no yoyaku wa nanji deshita ka?</p>
+<p class="sub">What time was today's reservation?<br>今天的预约是几点？<br>A que horas foi a reserva de hoje?</p>
+<audio id="patient04" controls src="audio/patient04.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="patient04_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('patient04')"></div>
+</div>
+</div>
+
+</div>
+
+<div class="set">
+<h3>セット5</h3>
+
+<div class="dialogue left">
+<img src="images/staff.png" alt="受付スタッフ" class="avatar">
+<div class="bubble">
+<p class="jp">山田医師の予約は10時半からです。</p>
+<p class="roma">Yamada ishi no yoyaku wa 10-ji han kara desu.</p>
+<p class="sub">Dr. Yamada's appointment is from 10:30.<br>山田医生的预约是从10点半开始。<br>A consulta do Dr. Yamada é a partir das 10:30.</p>
+<audio id="staff05" controls src="audio/staff05.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="staff05_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('staff05')"></div>
+</div>
+</div>
+
+<div class="dialogue right">
+<img src="images/patient.png" alt="患者" class="avatar">
+<div class="bubble">
+<p class="jp">保険証が新しくなりました。</p>
+<p class="roma">Hokenshō ga atarashiku narimashita.</p>
+<p class="sub">The insurance card has been renewed.<br>保险证更新了。<br>O cartão de seguro foi renovado.</p>
+<audio id="patient05" controls src="audio/patient05.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="patient05_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('patient05')"></div>
+</div>
+</div>
+
+</div>
+
+<div class="set">
+<h3>セット6</h3>
+
+<div class="dialogue left">
+<img src="images/staff.png" alt="受付スタッフ" class="avatar">
+<div class="bubble">
+<p class="jp">ありがとうございます。確認いたしますね。</p>
+<p class="roma">Arigatou gozaimasu. Kakunin itashimasu ne.</p>
+<p class="sub">Thank you very much. I will check it.<br>非常感谢。我会确认的。<br>Muito obrigado. Vou verificar.</p>
+<audio id="staff06" controls src="audio/staff06.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="staff06_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('staff06')"></div>
+</div>
+</div>
+
+<div class="dialogue right">
+<img src="images/patient.png" alt="患者" class="avatar">
+<div class="bubble">
+<p class="jp">どこに書けばいいですか？</p>
+<p class="roma">Doko ni kakeba ii desu ka?</p>
+<p class="sub">Where should I write?<br>我应该写在哪里？<br>Onde devo escrever?</p>
+<audio id="patient06" controls src="audio/patient06.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="patient06_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('patient06')"></div>
+</div>
+</div>
+
+</div>
+
+<div class="set">
+<h3>セット7</h3>
+
+<div class="dialogue left">
+<img src="images/staff.png" alt="受付スタッフ" class="avatar">
+<div class="bubble">
+<p class="jp">こちらの問診票の上からご記入ください。</p>
+<p class="roma">Kochira no monshinhyō no ue kara go kinyū kudasai.</p>
+<p class="sub">Please fill out this medical questionnaire from the top.<br>请从上面填写这份问诊表。<br>Por favor, preencha este questionário médico de cima para baixo.</p>
+<audio id="staff07" controls src="audio/staff07.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="staff07_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('staff07')"></div>
+</div>
+</div>
+
+<div class="dialogue right">
+<img src="images/patient.png" alt="患者" class="avatar">
+<div class="bubble">
+<p class="jp">書き終わりました。</p>
+<p class="roma">Kakiowarimashita.</p>
+<p class="sub">I have finished writing.<br>我写完了。<br>Terminei de escrever.</p>
+<audio id="patient07" controls src="audio/patient07.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="patient07_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('patient07')"></div>
+</div>
+</div>
+
+</div>
+
+<div class="set">
+<h3>セット8</h3>
+
+<div class="dialogue left">
+<img src="images/staff.png" alt="受付スタッフ" class="avatar">
+<div class="bubble">
+<p class="jp">ありがとうございます。あちらの待合室でお待ちください。</p>
+<p class="roma">Arigatou gozaimasu. Achira no machiaishitsu de omachi kudasai.</p>
+<p class="sub">Thank you very much. Please wait in the waiting room over there.<br>非常感谢。请在那边的候车室等候。<br>Muito obrigado. Por favor, aguarde na sala de espera ali.</p>
+<audio id="staff08" controls src="audio/staff08.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="staff08_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('staff08')"></div>
+</div>
+</div>
+
+<div class="dialogue right">
+<img src="images/patient.png" alt="患者" class="avatar">
+<div class="bubble">
+<p class="jp">体温を測っていただけますか？</p>
+<p class="roma">Taion o hakatte itadakemasu ka?</p>
+<p class="sub">Could you measure my body temperature?<br>您能帮我测量体温吗？<br>Você poderia medir minha temperatura corporal?</p>
+<audio id="patient08" controls src="audio/patient08.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="patient08_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('patient08')"></div>
+</div>
+</div>
+
+</div>
+
+<div class="set">
+<h3>セット9</h3>
+
+<div class="dialogue left">
+<img src="images/staff.png" alt="受付スタッフ" class="avatar">
+<div class="bubble">
+<p class="jp">はい、ここで測ればいいですか？</p>
+<p class="roma">Hai, koko de hakareba ii desu ka?</p>
+<p class="sub">Yes, should I measure here?<br>是的，我应该在这里测量吗？<br>Sim, devo medir aqui?</p>
+<audio id="staff09" controls src="audio/staff09.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="staff09_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('staff09')"></div>
+</div>
+</div>
+
+<div class="dialogue right">
+<img src="images/patient.png" alt="患者" class="avatar">
+<div class="bubble">
+<p class="jp">今日は混んでいますね。</p>
+<p class="roma">Kyou wa kondeimasu ne.</p>
+<p class="sub">It's crowded today, isn't it?<br>今天很拥挤，是吧？<br>Está lotado hoje, não é?</p>
+<audio id="patient09" controls src="audio/patient09.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="patient09_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('patient09')"></div>
+</div>
+</div>
+
+</div>
+
+<div class="set">
+<h3>セット10</h3>
+
+<div class="dialogue left">
+<img src="images/staff.png" alt="受付スタッフ" class="avatar">
+<div class="bubble">
+<p class="jp">はい、少々お待ちいただくかもしれません。</p>
+<p class="roma">Hai, shoujou omachi itadaku kamoshiremasen.</p>
+<p class="sub">Yes, you might have to wait a little.<br>是的，您可能需要稍等一下。<br>Sim, você pode ter que esperar um pouco.</p>
+<audio id="staff10" controls src="audio/staff10.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="staff10_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('staff10')"></div>
+</div>
+</div>
+
+<div class="dialogue right">
+<img src="images/patient.png" alt="患者" class="avatar">
+<div class="bubble">
+<p class="jp">田中さん、まもなくお呼びしますのでお待ちください。</p>
+<p class="roma">Tanaka-san, mamonaku oyobishimasu node omachi kudasai.</p>
+<p class="sub">Mr./Ms. Tanaka, please wait as you will be called shortly.<br>田中先生/女士，请稍等，马上就会叫到您。<br>Sr./Sra. Tanaka, por favor, aguarde, pois você será chamado em breve.</p>
+<audio id="patient10" controls src="audio/patient10.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="patient10_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('patient10')"></div>
+</div>
+</div>
+
+</div>
+
+<div class="set">
+<h3>セット11</h3>
+
+<div class="dialogue left">
+<img src="images/staff.png" alt="受付スタッフ" class="avatar">
+<div class="bubble">
+<p class="jp">はい、わかりました。</p>
+<p class="roma">Hai, wakarimashita.</p>
+<p class="sub">Yes, I understand.<br>好的，我明白了。<br>Sim, eu entendi.</p>
+<audio id="staff11" controls src="audio/staff11.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="staff11_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('staff11')"></div>
+</div>
+</div>
+
+<div class="dialogue right">
+<img src="images/patient.png" alt="患者" class="avatar">
+<div class="bubble">
+<p class="jp">田中さん、診察室へどうぞ。</p>
+<p class="roma">Tanaka-san, shinsatsushitsu e douzo.</p>
+<p class="sub">Mr./Ms. Tanaka, please proceed to the examination room.<br>田中先生/女士，请到诊察室。<br>Sr./Sra. Tanaka, por favor, dirija-se à sala de exame.</p>
+<audio id="patient11" controls src="audio/patient11.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="patient11_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('patient11')"></div>
+</div>
+</div>
+
+</div>
+
+<div class="set">
+<h3>セット12</h3>
+
+<div class="dialogue left">
+<img src="images/staff.png" alt="受付スタッフ" class="avatar">
+<div class="bubble">
+<p class="jp">はい、ありがとうございます。</p>
+<p class="roma">Hai, arigatou gozaimasu.</p>
+<p class="sub">Yes, thank you.<br>是的，谢谢。<br>Sim, obrigado.</p>
+<audio id="staff12" controls src="audio/staff12.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="staff12_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('staff12')"></div>
+</div>
+</div>
+
+<div class="dialogue right">
+<img src="images/patient.png" alt="患者" class="avatar">
+<div class="bubble">
+<p class="jp">このあと血液検査があります。</p>
+<p class="roma">Kono ato ketsueki kensa ga arimasu.</p>
+<p class="sub">There will be a blood test after this.<br>接下来会有血液检查。<br>Haverá um exame de sangue depois disso.</p>
+<audio id="patient12" controls src="audio/patient12.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="patient12_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('patient12')"></div>
+</div>
+</div>
+
+</div>
+
+<div class="set">
+<h3>セット13</h3>
+
+<div class="dialogue left">
+<img src="images/staff.png" alt="受付スタッフ" class="avatar">
+<div class="bubble">
+<p class="jp">どこに行けばいいですか？</p>
+<p class="roma">Doko ni ikeba ii desu ka?</p>
+<p class="sub">Where should I go?<br>我应该去哪里？<br>Onde devo ir?</p>
+<audio id="staff13" controls src="audio/staff13.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="staff13_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('staff13')"></div>
+</div>
+</div>
+
+<div class="dialogue right">
+<img src="images/patient.png" alt="患者" class="avatar">
+<div class="bubble">
+<p class="jp">奥の検査室にお進みください。</p>
+<p class="roma">Oku no kensa-shitsu ni osusumi kudasai.</p>
+<p class="sub">Please proceed to the examination room in the back.<br>请前往后面的检查室。<br>Por favor, prossiga para a sala de exames nos fundos.</p>
+<audio id="patient13" controls src="audio/patient13.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="patient13_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('patient13')"></div>
+</div>
+</div>
+
+</div>
+
+<div class="set">
+<h3>セット14</h3>
+
+<div class="dialogue left">
+<img src="images/staff.png" alt="受付スタッフ" class="avatar">
+<div class="bubble">
+<p class="jp">会計はここで待てばいいですか？</p>
+<p class="roma">Kaikei wa koko de mateba ii desu ka?</p>
+<p class="sub">Should I wait here for the bill?<br>我应该在这里等账单吗？<br>Devo esperar aqui pela conta?</p>
+<audio id="staff14" controls src="audio/staff14.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="staff14_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('staff14')"></div>
+</div>
+</div>
+
+<div class="dialogue right">
+<img src="images/patient.png" alt="患者" class="avatar">
+<div class="bubble">
+<p class="jp">はい、お名前をお呼びしますのでお待ちください。</p>
+<p class="roma">Hai, o-namae o oyobishimasu node omachi kudasai.</p>
+<p class="sub">Yes, please wait as I will call your name.<br>好的，请稍等，我会叫您的名字。<br>Sim, por favor, aguarde enquanto chamo seu nome.</p>
+<audio id="patient14" controls src="audio/patient14.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="patient14_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('patient14')"></div>
+</div>
+</div>
+
+</div>
+
+<div class="set">
+<h3>セット15</h3>
+
+<div class="dialogue left">
+<img src="images/staff.png" alt="受付スタッフ" class="avatar">
+<div class="bubble">
+<p class="jp">お会計は1,200円になります。</p>
+<p class="roma">Okaikei wa 1,200 en ni narimasu.</p>
+<p class="sub">The bill is 1,200 yen.<br>账单是1,200日元。<br>A conta é de 1.200 ienes.</p>
+<audio id="staff15" controls src="audio/staff15.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="staff15_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('staff15')"></div>
+</div>
+</div>
+
+<div class="dialogue right">
+<img src="images/patient.png" alt="患者" class="avatar">
+<div class="bubble">
+<p class="jp">現金支払いですか？或いはカード支払いすすか？</p>
+<p class="roma">Genkin shiharai desu ka? Aruiwa kādo shiharai desu ka?</p>
+<p class="sub">Is it a cash payment? Or a card payment?<br>是现金支付吗？还是刷卡支付？<br>É pagamento em dinheiro? Ou pagamento com cartão?</p>
+<audio id="patient15" controls src="audio/patient15.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="patient15_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('patient15')"></div>
+</div>
+</div>
+
+</div>
+
+<div class="set">
+<h3>セット16</h3>
+
+<div class="dialogue left">
+<img src="images/staff.png" alt="受付スタッフ" class="avatar">
+<div class="bubble">
+<p class="jp">はい、どちらでもご利用いただけます。あちらのATMで支払いをお願いします。</p>
+<p class="roma">Hai, dochira demo go-riyou itadakemasu. Achira no ATM de shiharai o onegaishimasu.</p>
+<p class="sub">Yes, you can use either. Please make the payment at that ATM.<br>是的，您可以使用任何一个。请在那边的ATM机付款。<br>Sim, você pode usar qualquer um. Por favor, faça o pagamento naquele caixa eletrônico.</p>
+<audio id="staff16" controls src="audio/staff16.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="staff16_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('staff16')"></div>
+</div>
+</div>
+
+<div class="dialogue right">
+<img src="images/patient.png" alt="患者" class="avatar">
+<div class="bubble">
+<p class="jp">こちらが領収書と処方箋です。</p>
+<p class="roma">Kochira ga ryōshūsho to shohōsen desu.</p>
+<p class="sub">Here are the receipt and the prescription.<br>这是收据和处方。<br>Aqui estão o recibo e a receita.</p>
+<audio id="patient16" controls src="audio/patient16.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="patient16_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('patient16')"></div>
+</div>
+</div>
+
+</div>
+
+<div class="set">
+<h3>セット17</h3>
+
+<div class="dialogue left">
+<img src="images/staff.png" alt="受付スタッフ" class="avatar">
+<div class="bubble">
+<p class="jp">ありがとうございます。</p>
+<p class="roma">Arigatou gozaimasu.</p>
+<p class="sub">Thank you.<br>谢谢。<br>Obrigado.</p>
+<audio id="staff17" controls src="audio/staff17.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="staff17_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('staff17')"></div>
+</div>
+</div>
+
+<div class="dialogue right">
+<img src="images/patient.png" alt="患者" class="avatar">
+<div class="bubble">
+<p class="jp">薬はどこでもらえますか？</p>
+<p class="roma">Kusuri wa doko de moraemasu ka?</p>
+<p class="sub">Where can I get medicine?<br>哪里可以拿到药？<br>Onde posso conseguir remédio?</p>
+<audio id="patient17" controls src="audio/patient17.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="patient17_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('patient17')"></div>
+</div>
+</div>
+
+</div>
+
+<div class="set">
+<h3>セット18</h3>
+
+<div class="dialogue left">
+<img src="images/staff.png" alt="受付スタッフ" class="avatar">
+<div class="bubble">
+<p class="jp">受付を出て右手の薬局でお受け取りください。</p>
+<p class="roma">Uketsuke o dete migite no yakkyoku de o-uketori kudasai.</p>
+<p class="sub">Please pick it up at the pharmacy on the right after leaving the reception.<br>请在离开接待处后在右边的药房领取。<br>Por favor, retire na farmácia à direita após sair da recepção.</p>
+<audio id="staff18" controls src="audio/staff18.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="staff18_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('staff18')"></div>
+</div>
+</div>
+
+<div class="dialogue right">
+<img src="images/patient.png" alt="患者" class="avatar">
+<div class="bubble">
+<p class="jp">次の診察はいつがよろしいですか？</p>
+<p class="roma">Tsugi no shinsatsu wa itsu ga yoroshii desu ka?</p>
+<p class="sub">When would you like your next appointment?<br>下次预约什么时候合适？<br>Quando seria conveniente para a sua próxima consulta?</p>
+<audio id="patient18" controls src="audio/patient18.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="patient18_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('patient18')"></div>
+</div>
+</div>
+
+</div>
+
+<div class="set">
+<h3>セット19</h3>
+
+<div class="dialogue left">
+<img src="images/staff.png" alt="受付スタッフ" class="avatar">
+<div class="bubble">
+<p class="jp">来週の同じ時間でお願いします。</p>
+<p class="roma">Raishuu no onaji jikan de onegaishimasu.</p>
+<p class="sub">Please make it the same time next week.<br>请安排在下周的同一时间。<br>Por favor, marque para o mesmo horário na próxima semana.</p>
+<audio id="staff19" controls src="audio/staff19.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="staff19_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('staff19')"></div>
+</div>
+</div>
+
+<div class="dialogue right">
+<img src="images/patient.png" alt="患者" class="avatar">
+<div class="bubble">
+<p class="jp">今回は他の病院から紹介状をもらってきました。</p>
+<p class="roma">Konkai wa hoka no byouin kara shoukaijou o moratte kimashita.</p>
+<p class="sub">This time, I received a referral letter from another hospital.<br>这次我从另一家医院拿到了介绍信。<br>Desta vez, recebi uma carta de recomendação de outro hospital.</p>
+<audio id="patient19" controls src="audio/patient19.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="patient19_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('patient19')"></div>
+</div>
+</div>
+
+</div>
+
+<div class="set">
+<h3>セット20</h3>
+
+<div class="dialogue left">
+<img src="images/staff.png" alt="受付スタッフ" class="avatar">
+<div class="bubble">
+<p class="jp">ありがとうございます。お預かりします。</p>
+<p class="roma">Arigatou gozaimasu. Oazukari shimasu.</p>
+<p class="sub">Thank you very much. I will take care of it.<br>非常感谢。我会处理的。<br>Muito obrigado. Eu vou cuidar disso.</p>
+<audio id="staff20" controls src="audio/staff20.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="staff20_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('staff20')"></div>
+</div>
+</div>
+
+<div class="dialogue right">
+<img src="images/patient.png" alt="患者" class="avatar">
+<div class="bubble">
+<p class="jp">引っ越したので住所が変わりました。</p>
+<p class="roma">Hikkoshita node juusho ga kawarimashita.</p>
+<p class="sub">I moved, so my address has changed.<br>因为搬家了，所以地址变了。<br>Mudei-me, então meu endereço mudou.</p>
+<audio id="patient20" controls src="audio/patient20.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="patient20_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('patient20')"></div>
+</div>
+</div>
+
+</div>
+
+<div class="set">
+<h3>セット21</h3>
+
+<div class="dialogue left">
+<img src="images/staff.png" alt="受付スタッフ" class="avatar">
+<div class="bubble">
+<p class="jp">かしこまりました。こちらで変更いたします。</p>
+<p class="roma">Kashikomarimashita. Kochira de henkou itashimasu.</p>
+<p class="sub">Understood. I will make the changes here.<br>明白了。我将在这里进行更改。<br>Entendido. Farei as alterações aqui.</p>
+<audio id="staff21" controls src="audio/staff21.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="staff21_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('staff21')"></div>
+</div>
+</div>
+
+<div class="dialogue right">
+<img src="images/patient.png" alt="患者" class="avatar">
+<div class="bubble">
+<p class="jp">電話で予約した田中です。</p>
+<p class="roma">Denwa de yoyaku shita Tanaka desu.</p>
+<p class="sub">This is Tanaka, who made a reservation by phone.<br>我是通过电话预约的田中。<br>Sou Tanaka, que fez uma reserva por telefone.</p>
+<audio id="patient21" controls src="audio/patient21.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="patient21_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('patient21')"></div>
+</div>
+</div>
+
+</div>
+
+<div class="set">
+<h3>セット22</h3>
+
+<div class="dialogue left">
+<img src="images/staff.png" alt="受付スタッフ" class="avatar">
+<div class="bubble">
+<p class="jp">はい、確認いたしました。本日は山田医師ですね。</p>
+<p class="roma">Hai, kakunin itashimashita. Honjitsu wa Yamada ishi desu ne.</p>
+<p class="sub">Yes, I have confirmed. Today is Dr. Yamada, right?<br>是的，我已经确认了。今天是山田医生，对吗？<br>Sim, eu confirmei. Hoje é o Dr. Yamada, certo?</p>
+<audio id="staff22" controls src="audio/staff22.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="staff22_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('staff22')"></div>
+</div>
+</div>
+
+<div class="dialogue right">
+<img src="images/patient.png" alt="患者" class="avatar">
+<div class="bubble">
+<p class="jp">予約を変更したいのですが。</p>
+<p class="roma">Yoyaku o henkō shitai no desu ga.</p>
+<p class="sub">I would like to change my reservation.<br>我想更改预订。<br>Eu gostaria de mudar minha reserva.</p>
+<audio id="patient22" controls src="audio/patient22.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="patient22_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('patient22')"></div>
+</div>
+</div>
+
+</div>
+
+<div class="set">
+<h3>セット23</h3>
+
+<div class="dialogue left">
+<img src="images/staff.png" alt="受付スタッフ" class="avatar">
+<div class="bubble">
+<p class="jp">いつに変更なさいますか？</p>
+<p class="roma">Itsu ni henkou nasaimasu ka?</p>
+<p class="sub">When would you like to make the change?<br>您想什么时候更改？<br>Quando você gostaria de fazer a alteração?</p>
+<audio id="staff23" controls src="audio/staff23.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="staff23_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('staff23')"></div>
+</div>
+</div>
+
+<div class="dialogue right">
+<img src="images/patient.png" alt="患者" class="avatar">
+<div class="bubble">
+<p class="jp">来週の月曜日にしたいです。</p>
+<p class="roma">Raishuu no getsuyoubi ni shitai desu.</p>
+<p class="sub">I would like to do it next Monday.<br>我想在下周一做。<br>Eu gostaria de fazer isso na próxima segunda-feira.</p>
+<audio id="patient23" controls src="audio/patient23.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="patient23_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('patient23')"></div>
+</div>
+</div>
+
+</div>
+
+<div class="set">
+<h3>セット24</h3>
+
+<div class="dialogue left">
+<img src="images/staff.png" alt="受付スタッフ" class="avatar">
+<div class="bubble">
+<p class="jp">わかりました、変更しておきます。</p>
+<p class="roma">Wakarimashita, henkou shite okimasu.</p>
+<p class="sub">Understood, I will make the changes.<br>明白了，我会进行更改。<br>Entendido, farei as alterações.</p>
+<audio id="staff24" controls src="audio/staff24.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="staff24_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('staff24')"></div>
+</div>
+</div>
+
+<div class="dialogue right">
+<img src="images/patient.png" alt="患者" class="avatar">
+<div class="bubble">
+<p class="jp">昨日財布を忘れたかもしれません。</p>
+<p class="roma">Kinou saifu o wasureta kamoshiremasen.</p>
+<p class="sub">I might have forgotten my wallet yesterday.<br>昨天我可能忘记了钱包。<br>Eu posso ter esquecido a carteira ontem.</p>
+<audio id="patient24" controls src="audio/patient24.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="patient24_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('patient24')"></div>
+</div>
+</div>
+
+</div>
+
+<div class="set">
+<h3>セット25</h3>
+
+<div class="dialogue left">
+<img src="images/staff.png" alt="受付スタッフ" class="avatar">
+<div class="bubble">
+<p class="jp">確認いたします。少々お待ちください。</p>
+<p class="roma">Kakunin itashimasu. Shou shou omachi kudasai.</p>
+<p class="sub">I will check. Please wait a moment.<br>我会确认。请稍等。<br>Vou verificar. Por favor, aguarde um momento.</p>
+<audio id="staff25" controls src="audio/staff25.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="staff25_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('staff25')"></div>
+</div>
+</div>
+
+<div class="dialogue right">
+<img src="images/patient.png" alt="患者" class="avatar">
+<div class="bubble">
+<p class="jp">検査結果を受け取りに来ました。</p>
+<p class="roma">Kensa kekka o uketori ni kimashita.</p>
+<p class="sub">I came to receive the test results.<br>我来领取检查结果。<br>Vim buscar os resultados do exame.</p>
+<audio id="patient25" controls src="audio/patient25.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="patient25_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('patient25')"></div>
+</div>
+</div>
+
+</div>
+
+<div class="set">
+<h3>セット26</h3>
+
+<div class="dialogue left">
+<img src="images/staff.png" alt="受付スタッフ" class="avatar">
+<div class="bubble">
+<p class="jp">はい、ご本人確認をお願いいたします。</p>
+<p class="roma">Hai, go honnin kakunin o onegai itashimasu.</p>
+<p class="sub">Yes, please verify your identity.<br>好的，请进行身份验证。<br>Sim, por favor, verifique sua identidade.</p>
+<audio id="staff26" controls src="audio/staff26.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="staff26_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('staff26')"></div>
+</div>
+</div>
+
+<div class="dialogue right">
+<img src="images/patient.png" alt="患者" class="avatar">
+<div class="bubble">
+<p class="jp">午後の診察は何時からですか？</p>
+<p class="roma">Gogo no shinsatsu wa nanji kara desu ka?</p>
+<p class="sub">What time does the afternoon consultation start?<br>下午的诊疗从几点开始？<br>A que horas começa a consulta da tarde?</p>
+<audio id="patient26" controls src="audio/patient26.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="patient26_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('patient26')"></div>
+</div>
+</div>
+
+</div>
+
+<div class="set">
+<h3>セット27</h3>
+
+<div class="dialogue left">
+<img src="images/staff.png" alt="受付スタッフ" class="avatar">
+<div class="bubble">
+<p class="jp">2時からとなっております。</p>
+<p class="roma">Ni-ji kara to natte orimasu.</p>
+<p class="sub">It is from 2 o'clock.<br>从2点开始。<br>É a partir das 2 horas.</p>
+<audio id="staff27" controls src="audio/staff27.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="staff27_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('staff27')"></div>
+</div>
+</div>
+
+<div class="dialogue right">
+<img src="images/patient.png" alt="患者" class="avatar">
+<div class="bubble">
+<p class="jp">診察券をなくしてしまいました。</p>
+<p class="roma">Shinsatsuken o nakushite shimaimashita.</p>
+<p class="sub">I have lost my medical examination ticket.<br>我把诊疗卡弄丢了。<br>Eu perdi meu cartão de consulta médica.</p>
+<audio id="patient27" controls src="audio/patient27.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="patient27_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('patient27')"></div>
+</div>
+</div>
+
+</div>
+
+<div class="set">
+<h3>セット28</h3>
+
+<div class="dialogue left">
+<img src="images/staff.png" alt="受付スタッフ" class="avatar">
+<div class="bubble">
+<p class="jp">再発行いたしますので、こちらにご記入ください。</p>
+<p class="roma">Saihakko itashimasu node, kochira ni go kinyuu kudasai.</p>
+<p class="sub">We will reissue it, so please fill it out here.<br>我们将重新发行，请在此填写。<br>Vamos reemitir, então, por favor, preencha aqui.</p>
+<audio id="staff28" controls src="audio/staff28.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="staff28_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('staff28')"></div>
+</div>
+</div>
+
+<div class="dialogue right">
+<img src="images/patient.png" alt="患者" class="avatar">
+<div class="bubble">
+<p class="jp">日曜日も診てもらえますか？</p>
+<p class="roma">Nichiyoubi mo mite moraemasu ka?</p>
+<p class="sub">Can I get a consultation on Sunday as well?<br>星期天也可以看病吗？<br>Posso ter uma consulta no domingo também?</p>
+<audio id="patient28" controls src="audio/patient28.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="patient28_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('patient28')"></div>
+</div>
+</div>
+
+</div>
+
+<div class="set">
+<h3>セット29</h3>
+
+<div class="dialogue left">
+<img src="images/staff.png" alt="受付スタッフ" class="avatar">
+<div class="bubble">
+<p class="jp">日曜日は休診日です。土曜日の午前中なら可能です。</p>
+<p class="roma">Nichiyoubi wa kyūshimbi desu. Doyoubi no gozenchuu nara kanou desu.</p>
+<p class="sub">Sundays are closed days. Saturday mornings are possible.<br>星期日是休诊日。星期六上午可以。<br>Domingos são dias de fechamento. As manhãs de sábado são possíveis.</p>
+<audio id="staff29" controls src="audio/staff29.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="staff29_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('staff29')"></div>
+</div>
+</div>
+
+<div class="dialogue right">
+<img src="images/patient.png" alt="患者" class="avatar">
+<div class="bubble">
+<p class="jp">医師を変えてもらうことはできますか？</p>
+<p class="roma">Ishi o kaete morau koto wa dekimasu ka?</p>
+<p class="sub">Can I have the doctor changed?<br>可以换医生吗？<br>Posso trocar de médico?</p>
+<audio id="patient29" controls src="audio/patient29.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="patient29_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('patient29')"></div>
+</div>
+</div>
+
+</div>
+
+<div class="set">
+<h3>セット30</h3>
+
+<div class="dialogue left">
+<img src="images/staff.png" alt="受付スタッフ" class="avatar">
+<div class="bubble">
+<p class="jp">はい、可能です。ご希望の医師はいらっしゃいますか？</p>
+<p class="roma">Hai, kanou desu. Gokibou no ishi wa irasshaimasu ka?</p>
+<p class="sub">Yes, it is possible. Do you have a preferred doctor?<br>是的，可以。您有希望的医生吗？<br>Sim, é possível. Você tem um médico de preferência?</p>
+<audio id="staff30" controls src="audio/staff30.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="staff30_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('staff30')"></div>
+</div>
+</div>
+
+<div class="dialogue right">
+<img src="images/patient.png" alt="患者" class="avatar">
+<div class="bubble">
+<p class="jp">出来たら中村医師に変更したいです。出来ますか？</p>
+<p class="roma">Dekitara Nakamura ishi ni henkou shitai desu. Dekimasu ka?</p>
+<p class="sub">If possible, I would like to switch to Dr. Nakamura. Is that possible?<br>如果可以的话，我想换成中村医生。可以吗？<br>Se possível, gostaria de mudar para o Dr. Nakamura. É possível?</p>
+<audio id="patient30" controls src="audio/patient30.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="patient30_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('patient30')"></div>
+</div>
+</div>
+
+</div>
+
+<div class="set">
+<h3>セット31</h3>
+
+<div class="dialogue left">
+<img src="images/staff.png" alt="受付スタッフ" class="avatar">
+<div class="bubble">
+<p class="jp">健康診断を受けたいんですが。</p>
+<p class="roma">Kenkou shindan o uketain desu ga.</p>
+<p class="sub">I would like to have a health checkup.<br>我想进行健康检查。<br>Eu gostaria de fazer um exame de saúde.</p>
+<audio id="staff31" controls src="audio/staff31.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="staff31_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('staff31')"></div>
+</div>
+</div>
+
+<div class="dialogue right">
+<img src="images/patient.png" alt="患者" class="avatar">
+<div class="bubble">
+<p class="jp">はい、予約制になります。ご希望の日にちをお伺いします。</p>
+<p class="roma">Hai, yoyakusei ni narimasu. Go kibō no hinichi o o-ukagai shimasu.</p>
+<p class="sub">Yes, it is by appointment. We will ask for your preferred date.<br>是的，需要预约。我们会询问您希望的日期。<br>Sim, é necessário agendamento. Perguntaremos a data de sua preferência.</p>
+<audio id="patient31" controls src="audio/patient31.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="patient31_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('patient31')"></div>
+</div>
+</div>
+
+</div>
+
+<div class="set">
+<h3>セット32</h3>
+
+<div class="dialogue left">
+<img src="images/staff.png" alt="受付スタッフ" class="avatar">
+<div class="bubble">
+<p class="jp">血液検査はいくらくらいかかりますか？</p>
+<p class="roma">Ketsueki kensa wa ikura kurai kakarimasu ka?</p>
+<p class="sub">How much does a blood test cost?<br>血液检查大概要多少钱？<br>Quanto custa um exame de sangue?</p>
+<audio id="staff32" controls src="audio/staff32.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="staff32_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('staff32')"></div>
+</div>
+</div>
+
+<div class="dialogue right">
+<img src="images/patient.png" alt="患者" class="avatar">
+<div class="bubble">
+<p class="jp">保険の内容によりますが、おおよそ1,000円から2,000円程度です。</p>
+<p class="roma">Hoken no naiyou ni yorimasu ga, ooyoso 1,000-en kara 2,000-en teido desu.</p>
+<p class="sub">It depends on the insurance coverage, but it's approximately between 1,000 yen and 2,000 yen.<br>这取决于保险的内容，大约在1,000日元到2,000日元之间。<br>Depende da cobertura do seguro, mas é aproximadamente entre 1.000 ienes e 2.000 ienes.</p>
+<audio id="patient32" controls src="audio/patient32.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="patient32_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('patient32')"></div>
+</div>
+</div>
+
+</div>
+
+<div class="set">
+<h3>セット33</h3>
+
+<div class="dialogue left">
+<img src="images/staff.png" alt="受付スタッフ" class="avatar">
+<div class="bubble">
+<p class="jp">今日、手持ちが足りないのですが…</p>
+<p class="roma">Kyou, temochi ga tarinai no desu ga...</p>
+<p class="sub">Today, I don't have enough cash on hand...<br>今天，我手头上的现金不够……<br>Hoje, não tenho dinheiro suficiente em mãos...</p>
+<audio id="staff33" controls src="audio/staff33.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="staff33_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('staff33')"></div>
+</div>
+</div>
+
+<div class="dialogue right">
+<img src="images/patient.png" alt="患者" class="avatar">
+<div class="bubble">
+<p class="jp">大丈夫です。後日お支払いも可能です。</p>
+<p class="roma">Daijoubu desu. Gojitsu oshiharai mo kanou desu.</p>
+<p class="sub">It's okay. Payment at a later date is also possible.<br>没关系。以后也可以付款。<br>Está tudo bem. O pagamento em uma data posterior também é possível.</p>
+<audio id="patient33" controls src="audio/patient33.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="patient33_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('patient33')"></div>
+</div>
+</div>
+
+</div>
+
+<div class="set">
+<h3>セット34</h3>
+
+<div class="dialogue left">
+<img src="images/staff.png" alt="受付スタッフ" class="avatar">
+<div class="bubble">
+<p class="jp">本日は以上です。お大事になさってください。</p>
+<p class="roma">Honjitsu wa ijou desu. Odaiji ni nasatte kudasai.</p>
+<p class="sub">That's all for today. Please take care of yourself.<br>今天就到这里。请保重。<br>Isso é tudo por hoje. Cuide-se.</p>
+<audio id="staff34" controls src="audio/staff34.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="staff34_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('staff34')"></div>
+</div>
+</div>
+
+<div class="dialogue right">
+<img src="images/patient.png" alt="患者" class="avatar">
+<div class="bubble">
+<p class="jp">ありがとうございます。</p>
+<p class="roma">Arigatou gozaimasu.</p>
+<p class="sub">Thank you.<br>谢谢。<br>Obrigado.</p>
+<audio id="patient34" controls src="audio/patient34.mp3"></audio>
+<div class="speed-control">再生速度: <input type="range" id="patient34_speed" min="0.5" max="1.5" step="0.1" value="1" oninput="setSpeed('patient34')"></div>
+</div>
+</div>
+
+</div>
+
+</div>
+<nav>
+<button class="nav-btn" onclick="prevSet()">◀ 前に戻る</button>
+<button class="nav-btn" onclick="nextSet()">次のセットへ ▶</button>
+</nav>
+<script>
+let index=0;
+const sets=document.querySelectorAll('.set');
+function showSet(i){
+  sets.forEach(s=>s.classList.remove('visible'));
+  if(i>=0 && i<sets.length){
+    sets[i].classList.add('visible');
+    sets[i].scrollIntoView({behavior:'smooth', block:'center'});
+  }
+}
+function nextSet(){if(index<sets.length-1){index++;showSet(index);}}
+function prevSet(){if(index>0){index--;showSet(index);}}
+showSet(index);
+function setSpeed(id){
+  const a=document.getElementById(id);
+  const r=document.getElementById(id+'_speed').value;
+  a.playbackRate=r;
+}
+</script>
+</body>
+</html>
